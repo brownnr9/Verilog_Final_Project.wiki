@@ -1,1 +1,1 @@
-The initial objective of this project is to create a minimal-feature working bean-bag catching game. Our interpretation of this is written in the next section.
+The initial objective of this project is to create a minimal-feature working bean-bag catching game. This project is inspired by Club Penguin Bean Counters. Our interpretation of this is written in the next section.
