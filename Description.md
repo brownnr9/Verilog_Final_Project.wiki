@@ -2,7 +2,7 @@
 The initial objective of this project is to create a minimal-feature working bean bag catch game. Our interpretation of this is written in the next section. The input will be taken from the FPGA push buttons and be output to a VGA monitor.
 
 ### Features
-Some of the ideas were taken from [Club Penguin Bean Catchers](https://clubpenguin.fandom.com/wiki/Bean_Counters). [Video of original game](https://youtu.be/1hdRXOtn6ts?si=qW7E1cuFL5hz0GFo)
+Some of the ideas were taken from [Club Penguin Bean Counters](https://clubpenguin.fandom.com/wiki/Bean_Counters). [Video of original game](https://youtu.be/1hdRXOtn6ts?si=qW7E1cuFL5hz0GFo)
 + Included
     * There are two types of projectiles the player can interact with.
         * Green collectables
