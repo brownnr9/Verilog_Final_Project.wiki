@@ -1,8 +1,8 @@
 ### Objective
-The initial objective of this project is to create a minimal-feature working Tetris game. Our interpretation of this is written in the next section. ~~The input will be taken from a PS/2 keyboard and be output to a VGA monitor.~~
+The initial objective of this project is to create a minimal-feature working bean bag catch game. Our interpretation of this is written in the next section. The input will be taken from the FPGA push buttons and be output to a VGA monitor.
 
 ### Features
-Some of the ideas were taken from the [Tetris Guidline](http://tetris.wikia.com/wiki/Tetris_Guideline).
+Some of the ideas were taken from [Club Penguin Bean Catchers](https://clubpenguin.fandom.com/wiki/Bean_Counters). [Video of original game](https://youtu.be/1hdRXOtn6ts?si=qW7E1cuFL5hz0GFo)
 + Included
     * The field is 10x22 with rows above 20 hidden.
     * There are 7 types of Tetrominos.
