@@ -18,16 +18,6 @@ Some of the ideas were taken from [Club Penguin Bean Catchers](https://clubpengu
     * Multiple of each type of projectile on screen simultaneously.
     * Increasing speed of projectiles.
 
-+ Undecided
-    * More points if multiple lines are eliminated with one Tetromino.
-    * Quick-drop
-    * Play forever or stop at certain number of lines eliminated.
-    * Whether there is time to move the Tetromino after it hits the "ground".
-    * Falling speed gets faster every certain amount of lines eliminated.
-    * User can choose whether to spin clockwise or counterclockwise.
-    * User gets certain amount of points per eliminated line.
-    * Spawn point follows the above guideline.
-
 ### Development plans
 The things we need to learn and utilize are the following:
 * How to output to the VGA monitor.
