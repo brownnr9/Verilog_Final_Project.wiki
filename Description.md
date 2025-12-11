@@ -4,9 +4,14 @@ The initial objective of this project is to create a minimal-feature working bea
 ### Features
 Some of the ideas were taken from [Club Penguin Bean Catchers](https://clubpenguin.fandom.com/wiki/Bean_Counters). [Video of original game](https://youtu.be/1hdRXOtn6ts?si=qW7E1cuFL5hz0GFo)
 + Included
-    * The field is 10x22 with rows above 20 hidden.
-    * There are 7 types of Tetrominos.
-    * Filled rows will be eliminated.
+    * There are two types of projectiles the player can interact with.
+        * Green collectables
+        * Red obstacles
+    * Projectiles' arch paths have a randomly changing amplitude.
+    * Collectables snap to being carried when the player collides with them.
+    * Carrying collectables decreases player's movement speed incrementally.
+    * Collectables can be deposited into the bank to earn points, which are displayed on screen.
+    * When player collides with obstacles the lives, displayed as hearts, decreases until none are left. Then game over screen is displayed.
 
 + Not included
     * "Ghost piece" function
