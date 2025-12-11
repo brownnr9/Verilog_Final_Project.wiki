@@ -13,20 +13,21 @@
 * [Credits](./Development-Guide#credits)
 
 ## What is this?
-The goal of this project was to run the game [Club Penguin Bean Counters](https://clubpenguin.fandom.com/wiki/Bean_Counters) on an Altera DE2 board. It was written in Verilog HDL.
+The goal of this project was to run the game [Club Penguin Bean Counters](https://clubpenguin.fandom.com/wiki/Bean_Counters) on an [Altera DE1-SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836) board. It was written in Verilog HDL.
 
-Current feature of the game is minimal. The Tetrominoes fall, you stack them, and completed lines get erased. Nothing more. No points, no hold, no "next Tetromino."
+Current feature of the game is minimal. The graphics are simplified and there are a limited number of projectiles on screen at once.
 
 ### Known issues
-The Tetrominoes sometimes (but rarely) stops in mid-air. I am guessing that there is some logical error inside the `WAIT` state but the exact cause is not confirmed yet. I think it has something to do with the move signal no being reset.
+The instructions screen does not display the intended message. Recent changes caused this bug.
 
 #### TODO
-* Continue debugging.
-* Create separate module that checks if movable.
+* Display intended message on instruction screen.
+* Add more projectiles on screen at once as time goes on.
+* Add more detailed graphics.
 
 ## Background Info
-### What's Tetris?
-Tetris is a game in which the user controls 7 types of Tetrominoes that falls down from the "sky" by moving it to the left or right, or rotating it within a field of size 10x22. The user tries to place the Tetrominoes so that one or more rows are completed. Completed rows are erased, and whatever is above that erased line falls until the bottom hits another Tetromino. If you've never played Tetris or if you're already getting bored reading, you can play Tetris [here](http://www.freetetris.org/game.php).
+### What's Bean Counters?
+Bean Counters was a Club Penguin mini-game in which the player had to catch flying bags full of coffee beans coming out of a truck, while avoiding flying objects. The player must have also loaded the bags onto a platform. Players could not hold more than five coffee bean bags, as they would be crushed by weight and would lose a life. If you've never played Bean Counters, you can play [here](https://www.play-games.com/game/33622/club-penguin-bean-counters.html).
 
 ### How the SRAM works
 Although at first it may sound like it's hard to use SRAM (it did for me), there are basically only 3 things that you need to know when using it.
