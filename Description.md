@@ -14,8 +14,9 @@ Some of the ideas were taken from [Club Penguin Bean Catchers](https://clubpengu
     * When player collides with obstacles the lives, displayed as hearts, decreases until none are left. Then game over screen is displayed.
 
 + Not included
-    * "Ghost piece" function
-    * Hold piece
+    * Multiple levels.
+    * Multiple of each type of projectile on screen simultaneously.
+    * Increasing speed of projectiles.
 
 + Undecided
     * More points if multiple lines are eliminated with one Tetromino.
@@ -29,18 +30,16 @@ Some of the ideas were taken from [Club Penguin Bean Catchers](https://clubpengu
 
 ### Development plans
 The things we need to learn and utilize are the following:
-* ~~How to use the module for processing input signals from the PS/2 keyboard.~~
-* How to use the SRAM.
 * How to output to the VGA monitor.
 
-The first step will be to get a general idea of how these 3 components work. Then we will come up with black-boxes of the algorithm. We will have to know what input we expect from the keyboard and what output the VGA pins expect. After the algorithm is completed and fairly well debugged, we will then start working on the inputs and outputs. The actual coding of these 2 components are thought to be less harder than the algorithm.
-
 1. Start by changing color of VGA screen.
-2. Show simple Tetrominoes.
-3. Make them move
-4. Show Tetrominoes from spawn point and fall until it hits the bottom
-5. ~~Move from mouse/keyboard input~~
-6. Stop when hitting another
-7. Delete line when row is completed
-8. Add point when deleting row
-9. Change falling speed
+2. Show simple square.
+3. Make square move.
+4. Make square move from button input.
+5. Make obstacle and collectable.
+6. Detect when the player touches each type of projectile.
+7. Allow player to carry collectables.
+8. Make bank and allow player to deposit collectables.
+9. Make projectiles have randomized paths.
+10. Add start, end, and instruction screens.
+11. Add life and score counter.
