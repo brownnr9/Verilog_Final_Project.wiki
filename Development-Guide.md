@@ -13,7 +13,7 @@
 * [Credits](./Development-Guide#credits)
 
 ## What is this?
-The goal of this project was to run the game [Tetris](http://en.wikipedia.org/wiki/Tetris) on an Altera DE2 board. It was written in Verilog HDL.
+The goal of this project was to run the game [Club Penguin Bean Counters](https://clubpenguin.fandom.com/wiki/Bean_Counters) on an Altera DE2 board. It was written in Verilog HDL.
 
 Current feature of the game is minimal. The Tetrominoes fall, you stack them, and completed lines get erased. Nothing more. No points, no hold, no "next Tetromino."
 
