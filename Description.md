@@ -33,3 +33,4 @@ The things we need to learn and utilize are the following:
 9. Make projectiles have randomized paths.
 10. Add start, end, and instruction screens.
 11. Add life and score counter.
+12. Make text display.
