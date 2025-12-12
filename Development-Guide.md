@@ -1,4 +1,4 @@
-# Tetris game on an FPGA board
+# Game on an FPGA board
 
 * [What is this?](./Development-Guide#what-is-this)
 * [Background Info](./Development-Guide#background-info)
