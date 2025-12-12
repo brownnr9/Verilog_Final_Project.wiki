@@ -29,20 +29,23 @@ The instructions screen does not display the intended message. Recent changes ca
 ### What's Bean Counters?
 Bean Counters was a Club Penguin mini-game in which the player had to catch flying bags full of coffee beans coming out of a truck, while avoiding flying objects. The player must have also loaded the bags onto a platform. Players could not hold more than five coffee bean bags, as they would be crushed by weight and would lose a life. If you've never played Bean Counters, you can play [here](https://www.play-games.com/game/33622/club-penguin-bean-counters.html).
 
-### How the SRAM works
-Although at first it may sound like it's hard to use SRAM (it did for me), there are basically only 3 things that you need to know when using it.
+### How the VGA output works
+The VGA output uses two modules. 
+1. vga_driver  
+This module is responsible for timing control. It generate s the vga_clk signal, a 25MHz clock. The VGA port on this FPGA requires a 25.175MHz clock, as opposed to the 50MHz clock that is standard on this board. This module increments the xPixel and yPixel signals, which are used by the vga_driver_memory module. It is also important to include that this module produces the hsync and vsync signals (horizontal and vertical sync). These signals are used by the monitor to precisely display the picture specified by the vga_driver_memory module.  
+2. vga_driver_memory  
+This module is responsible for generating the color of each pixel. The module reads in a number of variables (player and projectile positions, sizes, scores, etc.) as well as the xPixel and yPixel signals produced by the vga_Driver. This module uses combinational logic to produce the corresponding 8 bit RGB color encoding for each pixel. In other words, this module generates the picture one pixel at a time. Here is a sample of the module:  
 
-1. You specify the address to `SRAM_ADDR`.
-2. If you have `SRAM_WE` set to `1`, meaning you're going to write something, whatever you set to `SRAM_DQ` will be written to that address.
-3. If you have `SRAM_WE` set to `0`, whatever's already on that address of the SRAM will pop out of `SRAM_DQ`.
-
-Keep in mind that when you're reading, it takes 1 clock cycle to set the address, and another to get the data. This is the reason why there are states in my design called "something_BUFFER". It's basically there just to "buy time."
-
-### How the VGA controller module works
-I have no idea. [UTSL](http://catb.org/jargon/html/U/UTSL.html)!
-
-### How to *use* the VGA controller module
-The module scans from the top-left corner of the monitor all the way to the top-right corner (and after that starts from 1px down from the top-left corner), setting the current coordinates to `mCoord_X` and `mCoord_Y`. It'll write whatever's set to `mVGA_R`, `mVGA_G`, and `mVGA_B` to that coordinate.
+```
+module vga_driver_memory( ... );
+    wire is_player_rect = (x >= player_x) && (x < player_x + BOX_WIDTH) && (y >= player_y_top) && (y <= BOX_Y_START);
+    ...
+    always @(*)
+        if (is_player_rect)
+              {VGA_R, VGA_G, VGA_B} = {C_BLACK, C_BLACK, C_BLUE};
+    ...
+endmodule
+```
 
 ## Design
 The basic idea of this game, and many other games is that this is a loop of "Draw -> Erase -> Move". This loop is shown in the following state diagram as the flow that starts from `SET_COLOR`, goes to `WRITE_TO_SRAM` and eventually come back to `SET_COLOR`.
