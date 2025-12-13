@@ -113,5 +113,5 @@ I was surprised to know how such a simple concept called finite state machine ca
 One thing that I missed so much from the programming languages I know was temporary variables. I had to use so many counters because of the "everything gets executed at once" nature, and I wished there was the idea "name scope" in Verilog HDL.
 
 ## Credits
-* VGA controller module from [Dr. John S. Loomis](http://www.johnloomis.org/vita.html) [vgalab1](http://www.johnloomis.org/digitallab/vgalab/vgalab1/vgalab1.html)
-    * Used in [`fpga_tetris.v` line 1-105](https://github.com/NigoroJr/fpga_tetris/blob/master/fpga_tetris.v#L1-105)
+* VGA control modules
+    * Adaption by Peter Jamieson for DE2-115 from: (Beginning FPGA Graphics)[https://projectf.io/posts/fpga-graphics/].
