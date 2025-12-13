@@ -114,4 +114,4 @@ One thing that I missed so much from the programming languages I know was tempor
 
 ## Credits
 * VGA control modules
-    * Adaption by Peter Jamieson for DE2-115 from: (Beginning FPGA Graphics)[https://projectf.io/posts/fpga-graphics/].
+    * Adaption by Peter Jamieson for DE2-115 from: [Beginning FPGA Graphics(https://projectf.io/posts/fpga-graphics/).
