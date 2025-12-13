@@ -71,6 +71,19 @@ It is notable that these modules read in y_amplitude_in, a random number between
 * health_manager
     * This module manages the number of lives the player has. It receives a signal when the player collides with an obstacle. The module decreases the number of lives when it receives this signal until there are none left. Additionally the module allows 20 game_clk cycles after a collision is detected before another collision will be recognized. This is to prevent the player from losing multiple lives from a single collision.
 
+* collision_detector
+    * This module outputs two signals. One goes high when the player collides with the collectible and the other goes high when colliding with the obstacle. These signals are used by the other modules (ie. health_manager, height_manager, etc.). 
+
+* bank_control
+    * This module take the player's position and key[2] as inputs. When the player is touching the stationary bank and pressing key[2] two things will happen. The number of collectibles the player is carrying will decrease by one. The player will gain a point. This happens because the bank_control module sends a signal to the player_height_manager. This module also debounces key[2] so that a single click does not accidently drop both collectibles. 
+
+
+
+
+
+
+
+
 ### What each state does
 * INIT
     * Prepares the field for a new game. Uses the `init_x` and `init_y` to paint the entire field white.
