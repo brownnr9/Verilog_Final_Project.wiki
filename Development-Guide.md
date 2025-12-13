@@ -88,7 +88,7 @@ It is notable that these modules read in y_amplitude_in, a random number between
 
 
 ## Result
-The above design successfully displays the game by utilizing the VGA and gameplay properly works. The player can move left and right, catch the green collectables, or hit the red obstacles. When the character gets hit, the health bar decreases by 1 heart. If the character catches a collectable, it stacks on top of the character and slows the character's speed for each collectable collected. Both the health bar decreasing and the collecting are shown below.\
+The above design successfully displays the game by utilizing the VGA. The player can move left and right, catch the green collectables, and hit the red obstacles. When the character gets hit, the health bar decreases by 1 heart (displayed in the top left corner). If the character catches a collectable, it stacks on top of the character and slows the movement speed for each collectable collected. Both the health bar decreasing and the collecting are shown below.\
 ![slowing_and_dmg](https://github.com/user-attachments/assets/e19c2e6f-4cc1-49b3-a5f7-20efe359beb0)
 
 When a collectable is brought to the green 'bank' and KEY[2] is pressed, the collectable is deposited at the bank and the score increases by 1.\
