@@ -109,27 +109,18 @@ It is notable that these modules read in y_amplitude_in, a random number between
     * Note that the y-coordinate decreases as it gets closer to the top of the field.
     * After all the rows are shifted, it goes back to `CHECK_COMPLETE_ROW` to see if there are any other rows that has been completed.
 
-## Result (an alternative design)
-I had 2 ideas when I designed this project. One was the approach that was used --reading and writing to the SRAM and move if the next grid is white. The other one was about using a "band."
+## Result
+The above design successfully displays the game by utilizing the VGA and gameplay properly works. The player can move left and right, catch the green collectables, or hit the red obstacles. When the character gets hit, the health bar decreases by 1 heart. If the character catches a collectable, it stacks on top of the character and slows the character's speed for each collectable collected. Both the health bar decreasing and the collecting are shown below.\
+![slowing_and_dmg](https://github.com/user-attachments/assets/e19c2e6f-4cc1-49b3-a5f7-20efe359beb0)
 
-For example, the field with one L Tetromino can be shown as the following.
+When a collectable is brought to the green 'bank' and KEY[2] is pressed, the collectable is deposited at the bank and the score increases by 1.\
+![catch_score](https://github.com/user-attachments/assets/c189750c-d5d1-45e9-91d9-556d3e870a31)
 
-    0000000000
-    0000000000
-    0000000000
-    (many rows of 0)
-    0000100000
-    0000100000
-    0000110000
+If the player's HP reaches 0, the game ends and it displays the score they got. If either KEY[2] or KEY[3] are pressed, it returns to the start screen.\
+![game_over](https://github.com/user-attachments/assets/518267e2-5364-4fee-8607-e2162d72515b)
 
-Now, let's say the Tetromino that just spawned was an S Tetromino. This is what I called the "band" (there might be a better name for it but that was what came up on my mind first).
-
-    0000110000
-    0000011000
-
-The actual field that will be rendered will be `band | field` and checking whether the S Tetromino is movable or not can be done by checking whether `band_moved_one_down & field` is all `0`. Also, moving right or left can be done easily by using the shift operator (`<<` and `>>`).
-
-However, there were some problems to this approach. One was how to check if it's spin-able. Another was how to memorize which (existing) grid is what color. Therefore, I came to the conclusion that reading and writing to the SRAM would be an easier approach.
+There is an option on the start screen to view how to play the game. The instructions that display are shown below.\
+<img width="275" height="306" alt="instructions" src="https://github.com/user-attachments/assets/7ae46418-f193-4285-8b98-bf5e9a6aee95" />
 
 ## Conclusion
 Some of the problems that I found while I was debugging had to do with the if-elseif-else statement being evaluated at the same time. I was also confused about structures that are like the following snippet.
