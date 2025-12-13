@@ -2,7 +2,7 @@
 
 * [What is this?](./Development-Guide#what-is-this)
 * [Background Info](./Development-Guide#background-info)
-    * [What's Bean Counters?](/Development-Guide#whats-bean-counters)
+    * [What's Bean Counters?](./Development-Guide#whats-bean-counters)
     * [How the VGA output works](./Development-Guide#How-the-VGA-output-works)
 * [Design](./Development-Guide#design)
     * [What each sub-module does](./Development-Guide#What-each-sub-module-does)
