@@ -49,7 +49,7 @@ endmodule
 In order to manage all of the features of this project, we created many small modules that are instantiated and properly connected in the top module. The top module is responsible for reading in the user input and outputting the VGA output signals. This module also appropriately routs the signals from one module to another. 
 
 ### What each sub-module does  
-* Collectible_control + module obstacle_control
+* Collectible_control + obstacle_control
     * These two modules control the position of the collectible and obstacle. The two modules are nearly identical. The module uses a Finite State Machine (FSM) to transition between states (waiting to come on screen, generating at the starting position, and flying across the screen). The modules move the projectiles in the flying state using sequential logic.  
 ``` 
 y_offset <= y_offset - Y_STEP_SIZE;
