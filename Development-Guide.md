@@ -7,7 +7,7 @@
     * [How the VGA controller module works](./Development-Guide#how-the-vga-controller-module-works)
     * [How to *use* the VGA controller module](./Development-Guide#how-to-use-the-vga-controller-module)
 * [Design](./Development-Guide#design)
-    * [What each state does](./Development-Guide#what-each-state-does)
+    * [What each state does](./Development-Guide#What-each-sub-module-does)
 * [Result](./Development-Guide#result)
 * [Conclusion](./Development-Guide#conclusion)
 * [Credits](./Development-Guide#credits)
