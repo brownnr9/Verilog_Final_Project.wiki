@@ -77,50 +77,15 @@ It is notable that these modules read in y_amplitude_in, a random number between
 * bank_control
     * This module take the player's position and key[2] as inputs. When the player is touching the stationary bank and pressing key[2] two things will happen. The number of collectibles the player is carrying will decrease by one. The player will gain a point. This happens because the bank_control module sends a signal to the player_height_manager. This module also debounces key[2] so that a single click does not accidently drop both collectibles. 
 
+* game_clock_generator
+    * This module generates a clock pulse. On the posedge of this clock the game updates. We needed a slower clock than the 50Mz that is standard on this board because the game moved too quickly for a person to interact with it enjoyably. 
 
+* game_state_machine
+    * This module manages the four main states of the game. Start, Instructions, Playing, and End. It uses the keys as inputs to know when to change between states. The module also receives a signal from the player_health_manager to know when the game has reaching game over. 
 
+* text_layer
+    * This module is instantiated by the vga_driver_memory module to handle text (ie. score, health, start screen, etc.). 
 
-
-
-
-
-### What each state does
-* INIT
-    * Prepares the field for a new game. Uses the `init_x` and `init_y` to paint the entire field white.
-* GENERATE
-    * Uses a linear feedback shifter to get a random number in the range of 0-7. Since 7 is not assigned to any Tetromino, the random number is "trimmed" by the mod operator with the cost of biasing the probability.
-    * Although the LFS, which is the `RandomTetromino` module, does not use seeds, this module outputs a random number in a 50MHz frequency. Even though the sequence of the number is the same every run, the interval of picking a number from that sequence is random (depends on the amount of time it takes for a Tetromino to hit the bottom i.e. depends on the user input).
-* SET_COLOR
-    * Since the `WRITE_TO_SRAM` state simply write whatever is set to `color` to the SRAM, this state sets the `color` according to the current Tetromino.
-* WRITE_TO_SRAM
-    * Uses the current spin state of the Tetromino and the pivot to write the current state of the Tetromino to the SRAM.
-![How deltas are decided](images/plain.png)
-    * The most left form is the original spin state, which is how it looks like when it's generated.
-    * The top-left corner of the 4x4 grids is always used as the pivot. The grids that should be colorized are presented with the deltas from the pivot. For example, the top grid for the I Tetromino will be `x = tetromino_x + 1`, `y = tetromino_y` where `tetromino_x` and `tetromino_y` are the pivots.
-    * The grids in a lighter color shows the grids that overlap with the previous form (before rotated left once). Check for whether the target grid is `WHITE` or not is not done to these grids when checking for spin-ability.
-    * This state uses a counter because you can't write all 4 grids to the SRAM in 1 clock cycle.
-* WAIT
-    * This state waits for a certain amount of time if there are no inputs for moves. The amount of time it waits until the Tetromino moves one down can be varied by using the fact that `SecTimer` increments the counter every 0.02 second.
-* REMOVE_COLOR
-    * Does basically the same thing as `SET_COLOR` except it sets the color to white, hence, erasing the Tetromino from the field.
-* CHECK_IF_MOVABLE
-    * Depending on the Tetromino and the current spin state, this state looks at the grids that are going to be painted next, and checks if there's really nothing there by checking if that grid is `WHITE` or not.
-    * This state also uses a counter because you can't check all 4 grids at the same time.
-    * It also uses a "buffer" state in order to set the `SRAM_ADDR` and then read from the SRAM in 2 clock cycles.
-* MOVE_ONE_DOWN
-* MOVE_LEFT
-* MOVE_RIGHT
-* SPIN_LEFT
-    * All 4 of these states simply change the pivot coordinate or change the spin state.
-* CHECK_COMPLETE_ROW
-    * Starts reading from the bottom of the field, one row at a time, and see if all of the grids in the row are `WHITE`. If it finds a `WHITE` grid, it'll go one row up until it hits the top of the field.
-* DELETE_ROW
-    * When a complete row is found, it'll first delete that row (in other words, paint the row in white).
-    * This state is not really necessary, since I could've gone straight to shifting the rows. But still, I felt better to delete the row first and then move on to shifting.
-* SHIFT_ALL_BLOCKS_ABOVE
-    * After deleting the row, the next thing to do is shift the rows above --one by one to the top. In order to shift one row, each grid in that row had to be replaced with the color of the grid that's right above it. Doing this 10 times will shift one row. `SHIFT_BLOCKS_READ_ABOVE` and `SHIFT_BLOCKS_WRITE_TO_CURRENT` were used to do this, as well as the helper state `DECREMENT_SHIFT_COUNT_Y` and `INCREMENT_SHIFT_COUNT_X`.
-    * Note that the y-coordinate decreases as it gets closer to the top of the field.
-    * After all the rows are shifted, it goes back to `CHECK_COMPLETE_ROW` to see if there are any other rows that has been completed.
 
 ## Result
 The above design successfully displays the game by utilizing the VGA and gameplay properly works. The player can move left and right, catch the green collectables, or hit the red obstacles. When the character gets hit, the health bar decreases by 1 heart. If the character catches a collectable, it stacks on top of the character and slows the character's speed for each collectable collected. Both the health bar decreasing and the collecting are shown below.\
