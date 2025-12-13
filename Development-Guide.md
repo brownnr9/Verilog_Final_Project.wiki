@@ -110,6 +110,6 @@ This project demonstrates the implementation of a functional video game, Bean Co
 
 ## Credits
 * VGA control modules
-    * Adaption by Dr. Peter Jamieson for DE2-115 from: [Beginning FPGA Graphics](https://projectf.io/posts/fpga-graphics).
+    * Adaption by [Dr. Peter Jamieson](https://www.drpeterjamieson.com/teaching.html) for DE2-115 from: [Beginning FPGA Graphics](https://projectf.io/posts/fpga-graphics).
 * AI assistance
     * [Gemini](https://gemini.google.com) was used to to assist with developing parts of modules, debugging, and adding comments.
