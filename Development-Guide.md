@@ -99,18 +99,14 @@ There is an option on the start screen to view how to play the game. The instruc
 <img width="275" height="306" alt="instructions" src="https://github.com/user-attachments/assets/7ae46418-f193-4285-8b98-bf5e9a6aee95" />
 
 ## Conclusion
-Some of the problems that I found while I was debugging had to do with the if-elseif-else statement being evaluated at the same time. I was also confused about structures that are like the following snippet.
-
-    if (count == 4'd5)
-        count <= 4'd0;
-    else
-        count <= count + 1;
-
-I wasn't sure whether this can potentially cause problems or not, so I ended up adding another state (yes, I should've written a test module).
-
-I was surprised to know how such a simple concept called finite state machine can create and execute a complex logic (at least to me it was complex enough).
-
-One thing that I missed so much from the programming languages I know was temporary variables. I had to use so many counters because of the "everything gets executed at once" nature, and I wished there was the idea "name scope" in Verilog HDL.
+This project demonstrates the implementation of a functional video game, Bean Counters, using Verilog HDL on an FPGA board. This was accomplished using the Verilog skills and design techniques learned in Digital Systems Design. 
+* Some notable design techniques that were relevant to the project's success
+    * Finite State Machine (FSM)
+        * FSMs were important for managing both high level game transitions (START -> PLAYING -> END) as well as complex sequential behavior, like the flight path of projectiles. 
+    * Combination Logic
+        * Mainly used in the vga_driver_memory and collision_detector modules to produce fast results.
+    * Modular Design
+        * This project was split into many small modules, all connected by a top module. This modular design allowed for complex logic to be built and debugged efficiently.
 
 ## Credits
 * VGA control modules
