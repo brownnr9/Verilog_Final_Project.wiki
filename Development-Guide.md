@@ -2,7 +2,7 @@
 
 * [What is this?](./Development-Guide#what-is-this)
 * [Background Info](./Development-Guide#background-info)
-    * [What's Tetris?](./Development-Guide#whats-tetris)
+    * [What's Bean Counters?](./Development-Guide#whats-Bean Counters)
     * [How the SRAM works](./Development-Guide#how-the-sram-works)
     * [How the VGA controller module works](./Development-Guide#how-the-vga-controller-module-works)
     * [How to *use* the VGA controller module](./Development-Guide#how-to-use-the-vga-controller-module)
