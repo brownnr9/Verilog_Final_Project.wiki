@@ -11,7 +11,7 @@
 * [Credits](./Development-Guide#credits)
 
 ## What is this?
-The goal of this project was to run the game [Club Penguin Bean Counters](https://clubpenguin.fandom.com/wiki/Bean_Counters) on an [Altera DE1-SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836) board. It was written in Verilog HDL.
+The goal of this project was to run the game [Club Penguin Bean Counters](https://clubpenguin.fandom.com/wiki/Bean_Counters) on an [Altera DE1-SoC](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=836) board. It was written in Verilog HDL. Some parts of this game are collision detection, moving objects, and score counting.
 
 Current feature of the game is minimal. The graphics are simplified and there are a limited number of projectiles on screen at once.
 
